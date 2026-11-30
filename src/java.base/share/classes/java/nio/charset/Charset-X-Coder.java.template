@@ -35,7 +35,9 @@ import java.nio.BufferUnderflowException;
 import java.lang.ref.WeakReference;
 import java.nio.charset.CoderMalfunctionError;                  // javadoc
 import java.util.Arrays;
+#if[decoder]
 import org.jspecify.annotations.Nullable;
+#end[decoder]
 import jdk.internal.util.ArraysSupport;
 
 

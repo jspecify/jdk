@@ -98,6 +98,33 @@ $(eval $(call SetupStreamPreProcessing, GEN_CHARSETENCODER, \
 TARGETS += $(GEN_CHARSETENCODER)
 
 ################################################################################
+# Verify that the checked-in CharsetCoder classes match the generated files
+
+CHARSETCODER_INPUT_DIR := $(MODULE_SRC)/share/classes/java/nio/charset
+CHARSETCODER_FILES := CharsetDecoder.java CharsetEncoder.java
+CHARSETCODER_CHECK_MARKER := $(CHARSETCODER_OUTPUT_DIR)/_check_charset_coders.marker
+
+$(CHARSETCODER_CHECK_MARKER): \
+    $(addprefix $(CHARSETCODER_OUTPUT_DIR)/, $(CHARSETCODER_FILES)) \
+    $(addprefix $(CHARSETCODER_INPUT_DIR)/, $(CHARSETCODER_FILES))
+	$(call LogInfo, Verifying checked-in CharsetCoder classes match generated files)
+	failed=0; \
+	for f in $(CHARSETCODER_FILES); do \
+	  if ! $(DIFF) -u $(CHARSETCODER_INPUT_DIR)/$$f $(CHARSETCODER_OUTPUT_DIR)/$$f; then \
+	    failed=1; \
+	  fi; \
+	done; \
+	if [ $$failed -ne 0 ]; then \
+	  $(ECHO) "ERROR: Checked-in java.nio.charset.CharsetDecoder.java and CharsetEncoder.java files are out of sync with generated files."; \
+	  $(ECHO) "To update them, run:"; \
+	  $(ECHO) "  cp $(addprefix $(CHARSETCODER_OUTPUT_DIR)/, $(CHARSETCODER_FILES)) $(CHARSETCODER_INPUT_DIR)/"; \
+	  exit 1; \
+	fi
+	$(TOUCH) $@
+
+TARGETS += $(CHARSETCODER_CHECK_MARKER)
+
+################################################################################
 
 endif # include guard
 include MakeIncludeEnd.gmk
