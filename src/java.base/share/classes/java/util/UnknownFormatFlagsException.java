@@ -25,6 +25,8 @@
 
 package java.util;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * Unchecked exception thrown when an unknown flag is given.
  *
@@ -34,6 +36,7 @@ package java.util;
  *
  * @since 1.5
  */
+@NullMarked
 public non-sealed class UnknownFormatFlagsException extends IllegalFormatException {
 
     @java.io.Serial
